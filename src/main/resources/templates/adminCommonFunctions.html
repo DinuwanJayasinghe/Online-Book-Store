@@ -1,0 +1,1001 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="ISO-8859-1">-->
+<!--    <title>BOOK STORE | Admin Dashboard</title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    &lt;!&ndash; Ionicons CDN &ndash;&gt;-->
+<!--    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>-->
+<!--    <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixyE5mHVo+5+76P2mbjO9/Fjk6" crossorigin="anonymous"></script>-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha256-29tE3YkE3Y/G+t9rM4iW9jP+zJ/g/qK+m6+j+yJ6k8+5Y=" crossorigin="anonymous"></script>-->
+<!--    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>-->
+<!--    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" integrity="sha384-Z+uTNhFsm7jM6v+yYfQ9J0Z8spxoL7iJ6cYMG2qvo/s4" crossorigin="anonymous"></script>-->
+
+<!--    <style>-->
+
+<!--        /* =========== Google Fonts ============ */-->
+<!--        @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap");-->
+
+<!--        /* =============== Globals ============== */-->
+<!--        * {-->
+<!--            font-family: "Ubuntu", sans-serif;-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+
+<!--        }-->
+<!--        :root {-->
+<!--            &#45;&#45;blue:#5831e1;-->
+<!--            &#45;&#45;white: #ffffff;-->
+<!--            &#45;&#45;gray: #f5f5f5;-->
+<!--            &#45;&#45;black1: #222;-->
+<!--            &#45;&#45;black2: #999;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            min-height: 100vh;-->
+<!--            overflow-x: hidden;-->
+<!--        }-->
+
+<!--        .container {-->
+<!--            position: relative;-->
+<!--            max-width: 100%;-->
+
+<!--        }-->
+<!--        /*Container*/-->
+<!--        .home-content h1 {-->
+<!--            font-size: 48px;-->
+<!--            font-weight: bold;-->
+<!--            color: #5831e1;-->
+<!--            text-align: center;-->
+<!--            max-width: 800px;-->
+<!--            margin: 0 auto;-->
+<!--        }-->
+
+<!--        .home-content p {-->
+<!--            font-size: 24px;-->
+<!--            font-weight: 300;-->
+<!--            color: #666;-->
+<!--            text-align: center;-->
+<!--            max-width: 800px;-->
+<!--            margin: 0 auto;-->
+<!--        }-->
+
+<!--        .home-content a {-->
+<!--            font-size: 24px;-->
+<!--            font-weight: bold;-->
+<!--            color: #5831e1;-->
+<!--            text-decoration: none;-->
+<!--            transition: color 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .home-content a:hover {-->
+<!--            color: #f1f1f1;-->
+<!--        }-->
+
+<!--        .home-content button {-->
+<!--            background-color: #5831e1;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 24px;-->
+<!--            font-weight: bold;-->
+<!--            transition: background-color 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .home-content button:focus {-->
+<!--            outline: none;-->
+<!--        }-->
+
+<!--        .home-content button:hover {-->
+<!--            background-color: #f1f1f1;-->
+<!--            color: #5831e1; /* Slightly lighter color on hover */-->
+<!--        }-->
+
+<!--        .btn{-->
+<!--            background-color: #5831e1;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 18px;-->
+<!--            font-weight: bold;-->
+<!--            transition: background-color 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .btn-search {-->
+<!--            background-color: #5831e1;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 18px;-->
+<!--            font-weight: bold;-->
+<!--            transition: background-color 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .btn-search:focus {-->
+<!--            outline: none;-->
+<!--        }-->
+
+<!--        .btn-search:hover {-->
+<!--            background-color: #f1f1f1;-->
+<!--            color: #5831e1;-->
+<!--        }/* Slightly lighter color on hover */-->
+
+<!--        .fo .btn-search {-->
+<!--            background-color: #5831e1;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 18px;-->
+<!--            font-weight: bold;-->
+<!--            transition: background-color 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .btn-search:focus {-->
+<!--            outline: none;-->
+<!--        }-->
+
+<!--        .btn-search:hover {-->
+<!--            background-color: #f1f1f1;-->
+<!--            color: #5831e1;-->
+<!--        }rm-control:focus {-->
+<!--             outline: none;-->
+<!--             box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);-->
+<!--         }-->
+<!--        .navbar-brand {-->
+<!--            font-size: 24px;-->
+<!--            font-weight: bold;-->
+<!--            color: white;-->
+<!--        }-->
+
+<!--        .navbar-toggler {-->
+<!--            border-color: white; /* Change the color of the button */-->
+<!--        }-->
+<!--        .navbar-nav {-->
+<!--            justify-content: space-around; /* Center the links horizontally */-->
+<!--        }-->
+
+<!--        .navbar {-->
+<!--            background-color: #5831e1 !important;-->
+<!--            color: white !important;-->
+<!--            position: sticky !important;-->
+<!--            top: 0 !important;-->
+<!--            width: 100%;-->
+<!--            z-index: 1000; /* Ensure it's above other content */-->
+<!--            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        /* Navbar link hover effect */-->
+<!--        .navbar-nav .nav-link {-->
+<!--            position: relative;-->
+<!--            padding-bottom: 5px;-->
+<!--            transition: color 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .navbar-nav .nav-link::after {-->
+<!--            content: "";-->
+<!--            position: absolute;-->
+<!--            left: 50%;-->
+<!--            bottom: 0;-->
+<!--            width: 0;-->
+<!--            height: 2px;-->
+<!--            background-color: white;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--            transform: translateX(-50%);-->
+<!--        }-->
+
+<!--        .navbar-nav .nav-link:hover::after {-->
+<!--            width: 100%;-->
+<!--        }-->
+
+<!--        .navbar-nav .nav-link:hover {-->
+<!--            color: #f1f1f1; /* Slightly lighter color on hover */-->
+<!--        }-->
+<!--        /*Navbar button */-->
+<!--        .btn{-->
+<!--            background-color: #5831e1;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 10px 20px;-->
+<!--            border-radius: 5px;-->
+<!--            font-size: 18px;-->
+<!--            font-weight: bold;-->
+<!--            transition: background-color 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .form-control {-->
+<!--            animation: shake 0.5s;-->
+<!--            animation-iteration-count: 3;-->
+<!--            animation-timing-function: ease-in-out;-->
+<!--            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);-->
+<!--            align-items: center;-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            flex-direction: column;-->
+<!--            margin-left: 235px;-->
+<!--            width: 55%;-->
+<!--            padding: 10px;-->
+<!--            border-radius: 5px;-->
+<!--            border: none;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .btn-search:focus {-->
+<!--            outline: none;-->
+<!--            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);-->
+<!--        }-->
+<!--        /*Navigation*/-->
+<!--        @media (max-width: 991px) {-->
+<!--            .navbar-brand {-->
+<!--                font-size: 20px;-->
+<!--            }-->
+<!--        }-->
+<!--        .navigation {-->
+<!--            position: fixed;-->
+<!--            margin-left: -15px;-->
+<!--            width: 300px;-->
+<!--            height: 100%;-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--            border-left: 10px solid var(&#45;&#45;blue);-->
+<!--            transition: 0.5s;-->
+<!--            overflow: hidden;-->
+
+<!--        }-->
+
+<!--        .navigation ul {-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left:0;-->
+<!--            width: 100%;-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+
+<!--        .navigation ul li {-->
+<!--            position: relative;-->
+<!--            width: 100%;-->
+<!--            list-style: none;-->
+<!--            border-top-left-radius: 30px;-->
+<!--            border-bottom-left-radius: 30px;-->
+<!--            transition: all 0.3s ease-in-out;;-->
+
+<!--        }-->
+
+<!--        .navigation ul li:hover,-->
+<!--        .navigation ul li.hovered {-->
+<!--            background-color: var(&#45;&#45;white);-->
+<!--        }-->
+
+<!--        .navigation ul li:nth-child(1) {-->
+<!--            margin-bottom: 40px;-->
+<!--            pointer-events: none;-->
+<!--        }-->
+
+<!--        .navigation ul li a {-->
+<!--            position: relative;-->
+<!--            display: block;-->
+<!--            width: 100%;-->
+<!--            display: flex;-->
+<!--            text-decoration: none;-->
+<!--            color: var(&#45;&#45;white);-->
+<!--        }-->
+<!--        .navigation ul li:hover a,-->
+<!--        .navigation ul li.hovered a {-->
+<!--            color: var(&#45;&#45;blue);-->
+<!--        }-->
+
+<!--        .navigation ul li a .icon {-->
+<!--            position: relative;-->
+<!--            display: block;-->
+<!--            min-width: 60px;-->
+<!--            height: 60px;-->
+<!--            line-height: 75px;-->
+<!--            text-align: center;-->
+<!--        }-->
+<!--        .navigation ul li a .icon ion-icon {-->
+<!--            font-size: 1.75rem;-->
+<!--        }-->
+
+<!--        .navigation ul li a .title {-->
+<!--            position: relative;-->
+<!--            display: block;-->
+<!--            padding: 0 10px;-->
+<!--            height: 60px;-->
+<!--            line-height: 60px;-->
+<!--            text-align: start;-->
+<!--            white-space: nowrap;-->
+<!--        }-->
+
+<!--        /* -&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; curve outside &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45; */-->
+<!--        .navigation ul li:hover a::before,-->
+<!--        .navigation ul li.hovered a::before {-->
+<!--            content: "";-->
+<!--            position: absolute;-->
+<!--            right: 0;-->
+<!--            top: -50px;-->
+<!--            width: 50px;-->
+<!--            height: 50px;-->
+<!--            background-color: transparent;-->
+<!--            border-radius: 50%;-->
+<!--            box-shadow: 35px 35px 0 10px var(&#45;&#45;white);-->
+<!--            pointer-events: none;-->
+<!--        }-->
+<!--        .navigation ul li:hover a::after,-->
+<!--        .navigation ul li.hovered a::after {-->
+<!--            content: "";-->
+<!--            position: absolute;-->
+<!--            right: 0;-->
+<!--            bottom: -50px;-->
+<!--            width: 50px;-->
+<!--            height: 50px;-->
+<!--            background-color: transparent;-->
+<!--            border-radius: 50%;-->
+<!--            box-shadow: 35px -35px 0 10px var(&#45;&#45;white);-->
+<!--            pointer-events: none;-->
+<!--        }-->
+
+<!--        .toggle:hover {-->
+<!--            color: #f1f1f1;-->
+<!--        }-->
+<!--        .main {-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+
+<!--        }-->
+<!--        @media (max-width: 768px) {-->
+<!--            .navbar-brand {-->
+<!--                font-size: 18px;-->
+<!--            }-->
+<!--        }-->
+<!--        /* Shake animation */-->
+<!--        @keyframes shake {-->
+<!--            0% { transform: translateX(0); }-->
+<!--            10% { transform: translateX(-5px); }-->
+<!--            20% { transform: translateX(5px); }-->
+<!--            30% { transform: translateX(-5px); }-->
+<!--            40% { transform: translateX(5px); }-->
+<!--            50% { transform: translateX(0); }-->
+<!--        }-->
+
+<!--        /* Footer */-->
+<!--        .footer {-->
+<!--            background-color: #5831e1;-->
+<!--            color: white;-->
+<!--            padding: 20px 0;-->
+<!--            text-align: center;-->
+<!--            margin-top: 80px;-->
+<!--            width: 100%;-->
+<!--            height: 180px;-->
+<!--        }-->
+<!--        .footer a {-->
+<!--            color: white;-->
+<!--            margin: 0 10px;-->
+<!--            font-size: 20px;-->
+<!--            max-width: 100px;-->
+<!--            display: inline-block;-->
+<!--            text-align: center;-->
+<!--            text-decoration: none;-->
+<!--            transition: color 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .footer a:hover {-->
+<!--            color: #ddd;-->
+<!--        }-->
+<!--        /* ====================== Responsive Design ========================== */-->
+<!--        @media (max-width: 991px) {-->
+<!--            .navigation {-->
+<!--                left: -300px;-->
+<!--            }-->
+<!--            .navigation.active {-->
+<!--                width: 300px;-->
+<!--                left: 0;-->
+<!--            }-->
+<!--            .main {-->
+<!--                width: 100%;-->
+<!--                left: 0;-->
+<!--            }-->
+<!--            .main.active {-->
+<!--                left: 300px;-->
+<!--            }-->
+<!--            .cardBox {-->
+<!--                grid-template-columns: repeat(2, 1fr);-->
+<!--            }-->
+<!--        }-->
+
+<!--        @media (max-width: 768px) {-->
+<!--            .details {-->
+<!--                grid-template-columns: 1fr;-->
+<!--            }-->
+<!--            .recentOrders {-->
+<!--                overflow-x: auto;-->
+<!--            }-->
+<!--            .status.inProgress {-->
+<!--                white-space: nowrap;-->
+<!--            }-->
+<!--        }-->
+
+<!--        @media (max-width: 480px) {-->
+<!--            .cardBox {-->
+<!--                grid-template-columns: repeat(1, 1fr);-->
+<!--            }-->
+<!--            .cardHeader h2 {-->
+<!--                font-size: 20px;-->
+<!--            }-->
+<!--            .user {-->
+<!--                min-width: 40px;-->
+<!--            }-->
+<!--            .navigation {-->
+<!--                width: 100%;-->
+<!--                left: -100%;-->
+<!--                z-index: 1000;-->
+
+<!--            }-->
+<!--            .navigation li .active {-->
+<!--                width: 100%;-->
+<!--                left: 0;-->
+<!--            }-->
+<!--            .toggle {-->
+<!--                z-index: 10001;-->
+<!--            }-->
+<!--            .main.active .toggle {-->
+<!--                color: #fff;-->
+<!--                position: fixed;-->
+<!--                right: 0;-->
+<!--                left: initial;-->
+<!--            }-->
+<!--        }-->
+
+<!--        /* ================== Order Details List ============== */-->
+<!--        .details {-->
+<!--            position: relative;-->
+<!--            width: 100%;-->
+<!--            padding: 20px;-->
+<!--            display: grid;-->
+<!--            grid-template-columns: 2fr 1fr;-->
+<!--            grid-gap: 30px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--            /* margin-top: 10px; */-->
+<!--        }-->
+
+<!--        .details .recentOrders {-->
+<!--            position: relative;-->
+<!--            display: grid;-->
+<!--            min-height: 500px;-->
+<!--            background: var(&#45;&#45;white);-->
+<!--            padding: 20px;-->
+<!--            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);-->
+<!--            border-radius: 20px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .details .cardHeader {-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            align-items: flex-start;-->
+<!--        }-->
+<!--        .cardHeader h2 {-->
+<!--            font-weight: 600;-->
+<!--            color: var(&#45;&#45;blue);-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .cardHeader .btn {-->
+<!--            position: relative;-->
+<!--            padding: 5px 10px;-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--            text-decoration: none;-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            border-radius: 6px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .details table {-->
+<!--            width: 100%;-->
+<!--            border-collapse: collapse;-->
+<!--            margin-top: 10px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .details table thead td {-->
+<!--            font-weight: 600;-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .details .recentOrders table tr {-->
+<!--            color: var(&#45;&#45;black1);-->
+<!--            border-bottom: 1px solid rgba(0, 0, 0, 0.1);-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .details .recentOrders table tr:last-child {-->
+<!--            border-bottom: none;-->
+<!--        }-->
+<!--        .details .recentOrders table tbody tr:hover {-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .details .recentOrders table tr td {-->
+<!--            padding: 10px;-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .details .recentOrders table tr td:last-child {-->
+<!--            text-align: end;-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .details .recentOrders table tr td:nth-child(2) {-->
+<!--            text-align: end;-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .details .recentOrders table tr td:nth-child(3) {-->
+<!--            text-align: center;-->
+<!--            transition: all 0.3s ease-in-out; /* Add transition effect to smoothly move the navigation */-->
+<!--        }-->
+<!--        .status.delivered {-->
+<!--            padding: 2px 4px;-->
+<!--            background: #8de02c;-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            border-radius: 4px;-->
+<!--            font-size: 14px;-->
+<!--            font-weight: 500;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .status.pending {-->
+<!--            padding: 2px 4px;-->
+<!--            background: #e9b10a;-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            border-radius: 4px;-->
+<!--            font-size: 14px;-->
+<!--            font-weight: 500;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .status.return {-->
+<!--            padding: 2px 4px;-->
+<!--            background: #f00;-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            border-radius: 4px;-->
+<!--            font-size: 14px;-->
+<!--            font-weight: 500;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .status.inProgress {-->
+<!--            padding: 2px 4px;-->
+<!--            background: #1795ce;-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            border-radius: 4px;-->
+<!--            font-size: 14px;-->
+<!--            font-weight: 500;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers {-->
+<!--            position: relative;-->
+<!--            display: grid;-->
+<!--            min-height: 500px;-->
+<!--            padding: 20px;-->
+<!--            background: var(&#45;&#45;white);-->
+<!--            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);-->
+<!--            border-radius: 20px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers .imgBx {-->
+<!--            position: relative;-->
+<!--            width: 40px;-->
+<!--            height: 40px;-->
+<!--            border-radius: 50px;-->
+<!--            overflow: hidden;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers .imgBx img {-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: 0;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            object-fit: cover;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers table tr td {-->
+<!--            padding: 12px 10px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers table tr td h4 {-->
+<!--            font-size: 16px;-->
+<!--            font-weight: 500;-->
+<!--            line-height: 1.2rem;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers table tr td h4 span {-->
+<!--            font-size: 14px;-->
+<!--            color: var(&#45;&#45;black2);-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers table tr:hover {-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .recentCustomers table tr:hover td h4 span {-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        /* ===================== Main ===================== */-->
+<!--        .main {-->
+<!--            position: absolute;-->
+<!--            width: calc(100% - 300px);-->
+<!--            left: 300px;-->
+<!--            min-height: 100vh;-->
+<!--            background: var(&#45;&#45;white);-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .main.active {-->
+<!--            width: calc(100% - 80px);-->
+<!--            left: 80px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .topbar {-->
+<!--            width: 100%;-->
+<!--            height: 60px;-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            align-items: center;-->
+<!--            padding: 0 10px;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .toggle {-->
+<!--            position: relative;-->
+<!--            width: 60px;-->
+<!--            height: 60px;-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--            font-size: 2.5rem;-->
+<!--            cursor: pointer;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+<!--        .search label {-->
+<!--            position: relative;-->
+<!--            width: 100%;-->
+<!--        }-->
+
+<!--        .search label input {-->
+<!--            width: 100%;-->
+<!--            height: 40px;-->
+<!--            border-radius: 40px;-->
+<!--            padding: 5px 20px 5px 35px;-->
+<!--            font-size: 18px;-->
+<!--            outline: none;-->
+<!--            border: 1px solid var(&#45;&#45;black2);-->
+<!--        }-->
+
+<!--        .search label ion-icon {-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: 10px;-->
+<!--            font-size: 1.2rem;-->
+<!--        }-->
+
+<!--        .user {-->
+<!--            position: relative;-->
+<!--            width: 40px;-->
+<!--            height: 40px;-->
+<!--            border-radius: 50%;-->
+<!--            overflow: hidden;-->
+<!--            transition: transform 0.3s; /* Animation for profile picture */-->
+<!--            transform: translateZ(0);-->
+<!--            z-index: 100;-->
+<!--            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--            color: var(&#45;&#45;white);-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--        }-->
+
+<!--        .user img {-->
+<!--            position: absolute;-->
+<!--            top: 0;-->
+<!--            left: 0;-->
+<!--            width: 100%;-->
+<!--            height: 100%;-->
+<!--            object-fit: cover;-->
+<!--            z-index: 1000;-->
+<!--            transition: transform 0.3s;-->
+<!--        }-->
+
+<!--        /* ======================= Cards ====================== */-->
+<!--        .cardBox {-->
+<!--            position: relative;-->
+<!--            width: 100%;-->
+<!--            padding: 20px;-->
+<!--            display: grid;-->
+<!--            grid-template-columns: repeat(4, 1fr);-->
+<!--            grid-gap: 30px;-->
+<!--            margin-top: 10px;-->
+<!--        }-->
+<!--        .cardBox .card {-->
+<!--            position: relative;-->
+<!--            background: var(&#45;&#45;white);-->
+<!--            padding: 10px;-->
+<!--            border-radius: 20px;-->
+<!--            display: flex;-->
+<!--            justify-content: space-between;-->
+<!--            cursor: pointer;-->
+<!--            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);-->
+<!--            max-width: 100%;-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--            overflow: hidden;-->
+<!--        }-->
+<!--        .cardBox .card .numbers {-->
+<!--            position: relative;-->
+<!--            font-weight: 500;-->
+<!--            font-size: 2.5rem;-->
+<!--            color: var(&#45;&#45;blue);-->
+<!--        }-->
+<!--        .cardBox .card .cardName {-->
+<!--            color: var(&#45;&#45;black2);-->
+<!--            font-size: 1.1rem;-->
+<!--            margin-top: 5px;-->
+<!--        }-->
+<!--        .cardBox .card .iconBx {-->
+<!--            font-size: 3.5rem;-->
+<!--            color: var(&#45;&#45;black2);-->
+<!--        }-->
+<!--        .cardBox .card:hover {-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--        }-->
+<!--        .cardBox .card:hover .numbers,-->
+<!--        .cardBox .card:hover .cardName,-->
+<!--        .cardBox .card:hover .iconBx {-->
+<!--            color: var(&#45;&#45;white);-->
+<!--        }-->
+<!--        .col-md-12{-->
+<!--            margin-left: -100px;-->
+<!--            margin-top: 10px;-->
+<!--        }-->
+
+<!--        /*===============Customer Info=============================*/-->
+<!--        .details  {-->
+<!--            position: relative;-->
+<!--            display: grid;-->
+<!--            min-height: 500px;-->
+<!--            background: var(&#45;&#45;white);-->
+<!--            padding: 20px;-->
+<!--            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);-->
+<!--            border-radius: 20px;-->
+
+<!--        }-->
+
+<!--        .details .customerInfo table tr {-->
+<!--            color: var(&#45;&#45;black1);-->
+<!--            border-bottom: 1px solid rgba(0, 0, 0, 0.1);-->
+<!--        }-->
+
+<!--        .details .customerInfo table tr:last-child {-->
+<!--            border-bottom: none;-->
+<!--        }-->
+
+<!--        .details .customerInfo table tbody tr:hover {-->
+<!--            background: var(&#45;&#45;blue);-->
+<!--            color: var(&#45;&#45;white);-->
+<!--        }-->
+
+<!--        .details .customerInfo table tr td {-->
+<!--            padding: 10px;-->
+<!--        }-->
+
+<!--        .details .customerInfo table tr td:last-child {-->
+<!--            text-align: end;-->
+<!--        }-->
+
+<!--        .details .customerInfo table tr td:nth-child(2) {-->
+<!--            text-align: end;-->
+<!--        }-->
+
+<!--        .details .customerInfo table tr td:nth-child(3) {-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        /* Responsive Styles */-->
+<!--        @media (max-width: 768px) {-->
+<!--            .status.inProgress {-->
+<!--                white-space: nowrap;-->
+<!--            }-->
+<!--            .customerInfo {-->
+<!--                overflow-x: auto;-->
+<!--            }-->
+<!--            .details {-->
+<!--                grid-template-columns: 1fr;-->
+<!--            }-->
+<!--        }-->
+
+<!--        .customerInfo h2 {-->
+<!--            font-weight: 600;-->
+<!--            color: var(&#45;&#45;blue);-->
+<!--            transition: all 0.3s ease-in-out;-->
+<!--        }-->
+
+
+<!--        /* Animation for form input */-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div th:fragment="navbar">-->
+
+<!--&lt;!&ndash; Sticky Navbar &ndash;&gt;-->
+<!--<nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color: #5831e1; color: white;">-->
+<!--    <div class="container-fluid">-->
+<!--        <a class="navbar-brand text-white" href="#">Book Store</a>-->
+<!--        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">-->
+<!--                <span class="icon">-->
+<!--                    <ion-icon name="logo-apple"></ion-icon>-->
+<!--                </span>-->
+<!--        </button>-->
+<!--        <div class="collapse navbar-collapse" id="navbarNav">-->
+<!--            <ul class="navbar-nav">-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link text-white" href="Home">Home</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link text-white" href="Library">Library</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link text-white" href="contactUs">Contact Us</a>-->
+<!--                </li>-->
+<!--                <li class="nav-item">-->
+<!--                    <a class="nav-link text-white" href="About">About Us</a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--            <div class="d-flex ms-auto">-->
+<!--                <a class="btn btn-outline-light me-3 active" href="adminPage">Admin</a>-->
+<!--                <a class="btn btn-outline-light" href="Login">Login</a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</nav>-->
+<!--&lt;!&ndash; End Sticky Navbar &ndash;&gt;-->
+<!--</div>-->
+
+<!--<div th:fragment="sidebar">-->
+<!--&lt;!&ndash; =============== Navigation ================ &ndash;&gt;-->
+<!--<div class="container">-->
+<!--    <div class="navigation">-->
+<!--        <ul>-->
+<!--            <li>-->
+<!--                <a href="">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="logo-book"></ion-icon>-->
+<!--                        </span>-->
+<!--&lt;!&ndash;                    <span class="title">Admin Dashboard</span>&ndash;&gt;-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li class="active">-->
+<!--                <a href="/adminDashboard">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="home-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Dashboard</span>-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li>-->
+<!--                <a href="#" onclick="loadContent('/Customers')">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="people-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Customers</span>-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li>-->
+<!--                <a href="#">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="chatbubble-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Messages</span>-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li>-->
+<!--                <a href="#">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="book-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Books</span>-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li>-->
+<!--                <a href="#">-->
+<!--                        <span class="icon">-->
+<!--&lt;!&ndash;                            Match icon for admin&ndash;&gt;-->
+<!--                            <ion-icon name="person-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Admins</span>-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li>-->
+<!--                <a href="#">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="download-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Downloads</span>-->
+<!--                </a>-->
+<!--            </li>-->
+
+<!--            <li>-->
+<!--                <a href="#">-->
+<!--                        <span class="icon">-->
+<!--                            <ion-icon name="log-out-outline"></ion-icon>-->
+<!--                        </span>-->
+<!--                    <span class="title">Sign Out</span>-->
+<!--                </a>-->
+<!--            </li>-->
+<!--        </ul>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; ========================= Main ==================== &ndash;&gt;-->
+<!--    <div class="main" id="content">-->
+<!--        <div class="topbar" id="dashboard-topbar">-->
+<!--            <div class="toggle">-->
+<!--                <ion-icon name="menu-outline"></ion-icon>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; Search Form &ndash;&gt;-->
+<!--            <div class="col-md-12">-->
+<!--                <form class="d-flex">-->
+<!--                    <input class="form-control  me-2 border-0 border-0 bg-transparent border-0 rounded-pill shadow-sm shadow-lg" type="search" placeholder="Search Here..." aria-label="Search">-->
+<!--                        <button class="btn-search btn-outline-whitesmoke border-0 rounded-pill shadow-sm shadow-lg" type="submit">Search</button>-->
+<!--                </form>-->
+<!--            </div>-->
+
+<!--            <hr class="my-4 bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg shadow-sm shadow-lg" style="border-top: 1px solid #5831e1;">-->
+
+<!--            <div class="user">-->
+<!--                <img src="/img/customer01.jpg" alt="profile">-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--</body>-->
+<!--<script>-->
+
+<!--    // add hovered class to selected list item-->
+<!--    let list = document.querySelectorAll(".navigation li");-->
+
+<!--    function activeLink() {-->
+<!--        list.forEach((item) => {-->
+<!--            item.classList.remove("hovered");-->
+<!--        });-->
+<!--        this.classList.add("hovered");-->
+<!--    }-->
+
+<!--    list.forEach((item) => item.addEventListener("mouseover", activeLink));-->
+
+<!--    // Menu Toggle-->
+<!--    let toggle = document.querySelector(".toggle");-->
+<!--    let navigation = document.querySelector(".navigation");-->
+<!--    let main = document.querySelector(".main");-->
+
+<!--    toggle.onclick = function () {-->
+<!--        navigation.classList.toggle("active");-->
+<!--        main.classList.toggle("active");-->
+<!--    };-->
+
+<!--    //Load different pages dynamically adminPage-->
+<!--    function loadContent(url) {-->
+<!--        fetch(url)-->
+<!--            .then(response => response.text())-->
+<!--            .then(data => {-->
+<!--                document.getElementById("content").innerHTML = data;-->
+<!--            })-->
+<!--            .catch(error => console.log("Error loading content:", error));-->
+<!--    }-->
+
+<!--</script>-->
+
+<!--</html>-->

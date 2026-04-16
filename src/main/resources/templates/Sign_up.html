@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>BOOK STORE | Sign Up Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/Sign_Up.js"></script> <!-- Include your JavaScript code in this file-->
+
+
+    <style>
+
+        @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+        body {
+            font-family: "Roboto", sans-serif;
+            color: #818181;
+            font-size: 15px;
+        }
+
+        a {
+            -webkit-transition: .3s all ease;
+            transition: .3s all ease;
+            color: #7754F6;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #643cf5;
+        }
+
+        .bg-img,
+        .form-wrap {
+            height: 100vh;
+            min-height: 500px;
+        }
+
+        .bg-img {
+            left: 0;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: initial;
+            width: 100%;
+            position: sticky;
+            height: 200px;
+            min-height: 100px;
+            z-index: 2;
+            margin-top: 60px;
+
+        }
+
+        @media (min-width: 768px) {
+            .bg-img {
+                position: fixed;
+                width: 50%;
+                height: 100vh;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .bg-img {
+                position: fixed;
+                width: 50%;
+                height: 100vh;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .bg-img {
+                position: fixed;
+                width: 60%;
+                height: 100vh;
+            }
+        }
+
+        .form-wrap {
+            right: 0;
+            position: relative;
+            z-index: 1;
+            padding: 5%;
+            width: 100%;
+            background: #fff;
+            height: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .form-wrap {
+                position: absolute;
+                width: 50%;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .form-wrap {
+                position: absolute;
+                width: 50%;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .form-wrap {
+                position: absolute;
+                width: 40%;
+            }
+        }
+
+        .form-wrap .title {
+            font-size: 50px;
+            color: #000;
+        }
+
+        .form-wrap .form-floating {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .form-wrap .form-floating .form-control {
+            height: 60px !important;
+            border-radius: 10px !important;
+        }
+
+        .form-wrap .form-floating .form-control:active, .form-wrap .form-floating .form-control:focus {
+            outline: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+            border-color: #7754F6;
+        }
+
+        .form-wrap .password-show-toggle {
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            z-index: 9;
+        }
+
+        .form-wrap .password-show-toggle span {
+            font-size: 20px;
+        }
+
+        .form-wrap .password-show-toggle span:before {
+            font-family: 'unicons-line',serif;
+            content: "\ebf8";
+        }
+
+        .form-wrap .password-show-toggle.active span:before {
+            content: "\ebaf";
+        }
+
+        .form-wrap .form-check {
+            margin-bottom: 30px;
+        }
+
+        .form-wrap .form-check .form-check-input {
+            border-color: #d1d1d1 !important;
+        }
+
+        .form-wrap .form-check .form-check-input:checked {
+            background-color: #7754F6;
+            border-color: #7754F6 !important;
+            outline: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+        .form-wrap .form-check .form-check-input:focus, .form-wrap .form-check .form-check-input:active {
+            outline: none;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+        .form-wrap .btn-primary {
+            border-radius: 10px;
+            background-color: #7754F6;
+            border-color: #7754F6;
+            height: 60px;
+            font-weight: 500;
+            -webkit-box-shadow: 0 15px 30px -7px rgba(119, 84, 246, 0.5);
+            box-shadow: 0 15px 30px -7px rgba(119, 84, 246, 0.5);
+            -webkit-transition: .3s all ease;
+            transition: .3s all ease;
+            font-size: 18px;
+        }
+
+        .form-wrap .btn-primary:hover {
+            background-color: #643cf5;
+            border-color: #643cf5;
+        }
+
+        .form-wrap .social-account-wrap {
+            padding-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .form-wrap .social-account-wrap h4 {
+            text-align: center;
+            font-size: 14px;
+            font-weight: normal;
+            position: relative;
+        }
+
+        .form-wrap .social-account-wrap h4 span {
+            z-index: 1;
+            display: inline-block;
+            padding-left: 20px;
+            padding-right: 20px;
+            background: #fff;
+        }
+
+        .form-wrap .social-account-wrap h4:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            width: 100%;
+            height: 1px;
+            background-color: #d1d1d1;
+            z-index: -1;
+        }
+
+        .form-wrap .social-account-wrap .social-account li {
+            width: calc(25% - 0);
+        }
+
+        .form-wrap .social-account-wrap .social-account li a {
+            display: inline-block;
+            border: 1px solid #d1d1d1;
+            padding: 10px;
+            border-radius: 10%;
+        }
+
+        .form-wrap .social-account-wrap .social-account li a:hover {
+            border-color: #bdbdbd;
+        }
+
+        /* Customize the Bootstrap grid layout */
+        @media (min-width: 992px) {
+
+        }
+
+        /* Customize the Bootstrap navbar */
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .navbar-toggler {
+            border-color: white; /* Change the color of the button */
+        }
+
+        .navbar-nav {
+            justify-content: space-around; /* Center the links horizontally */
+        }
+
+        .navbar {
+            background-color: #643cf5 !important;
+            color: white !important; /* Change the text color */
+            position: fixed !important; /* Make the navbar fixed */
+            top: 0 !important;
+            width: 100%;
+            z-index: 1000; /* Ensure it's above other content */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        /* Navbar link hover effect */
+        .navbar-nav .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #f1f1f1; /* Slightly lighter color on hover */
+        }
+        /*Navbar button hover effect*/
+        .btn{
+            background-color: #643cf5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+
+        }
+    </style>
+
+
+</head>
+<body>
+<!-- Sticky Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color: #643cf5; color: white;">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="Home">Book Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="icon">
+                    <ion-icon name="logo-apple"></ion-icon>
+                </span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="Library">Library</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="contactUs">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="About">About Us</a>
+                </li>
+
+            </ul>
+            <div class="d-flex ms-auto">
+                <a class="btn btn-outline-light me-3" href="adminPage">Admin</a>
+                <a class="btn btn-outline-light me-3 active" href="Login">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="bg-img" style="background-image: url('/img/07.jpeg')"></div>
+<div class="form-wrap">
+    <div class="form-inner">
+        <h1 class="title">Sign Up</h1>
+        <p class="caption mb-4">Please enter your account details to sign up for our website.</p>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <!--/*@thymesVar id="user" type="com.example.bookstore.model.User   "*/-->
+
+        <form id="signup-form" method="post" action="signup">
+
+            <div class="form-floating">
+                <label for="name"></label><input type="text" class="form-control" id="name" th:field="*{userName}" name="userName" placeholder="Your Name" required>
+                <label for="email">Your Name</label>
+            </div>
+
+            <div class="form-floating">
+                <input type="email" class="form-control" id="email" name="email" th:field="*{email}" placeholder="info@example.com" required>
+                <label for="email">Email</label>
+            </div>
+
+            <div class="form-floating">
+                <span class="password-show-toggle js-password-show-toggle"><span class="uil"></span></span>
+                <input type="password" class="form-control" name="password" id="password" th:field="*{password}" placeholder="Password" required>
+                <label for="password">Password</label>
+            </div>
+
+            <div class="form-floating">
+                <span class="password-show-toggle js-password-show-toggle"><span class="uil"></span></span>
+                <label for="con_password"></label><input type="password" class="form-control" name="confirmPassword" id="con_password" th:field="*{confirmPassword}" placeholder="Confirm Password" required>
+                <label for="password">Confirm Password</label>
+            </div>
+
+            <!--Add option for profile picture upload -->
+            <div class="form-floating">
+                <input type="file" class="form-control" id="profile_picture" name="profile" accept="image/jpeg, image/png," required>
+                <label for="profile_picture">Profile Picture</label>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label for="remember" class="form-check-label">I agree to the <a href="#">terms and conditions</a> and <a href="#">privacy policy </a></label>
+                </div>
+<!--      <div><a href="forgotPassword">Forgot password?</a></div>&ndash;&gt;-->
+            </div>
+
+            <div class="d-grid mb-4">
+                <button type="submit" class="btn btn-primary" name="login">Sign Up</button>
+            </div>
+
+            <div class="mb-2">I already have an account. <a th:href="@{/login}">Log in</a></div>
+
+            <div class="social-account-wrap">
+                <h4 class="mb-4"><span>or continue with</span></h4>
+                <ul class="list-unstyled social-account d-flex justify-content-between ">
+                    <li><a class="btn1 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg" href="#"><img src="/img/icon-google.svg" alt="Google logo"></a></li>
+                    <li><a class="btn1 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg"  href="#"><img src="/img/icon-facebook.svg" alt="Facebook logo"></a></li>
+                    <li><a class="btn1 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg"  href="#"><img src="/img/icon-apple.svg" alt="Apple logo"></a></li>
+                    <li><a class="btn1 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg"  href="#"><img src="/img/icon-twitter.svg" alt="Twitter logo"></a></li>
+                </ul>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+
+<script>
+    // Sign_Up.js
+    $(document).ready(function() {
+        // Password show/hide toggle
+        $('.js-password-show-toggle').on('click', function() {
+            $(this).toggleClass('active');
+            var input = $(this).parent().find('input');
+            if (input.attr('type') === 'password') {
+                input.attr('type', 'text');
+            } else {
+                input.attr('type', 'password');
+            }
+        });
+
+        // Form submission
+        $('form').on('submit', function(e) {
+            e.preventDefault();
+
+            // Check if passwords match
+            const password = $('#password').val();
+            const confirmPassword = $('#con_password').val();
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            // Check if terms are agreed
+            if (!$('#remember').is(':checked')) {
+                alert('Please agree to the terms and conditions');
+                return;
+            }
+
+            // Create FormData object for file upload
+            const formData = new FormData();
+            formData.append('userName', $('#name').val());
+            formData.append('email', $('#email').val());
+            formData.append('password', password);
+            formData.append('confirmPassword', confirmPassword);
+            formData.append('file', $('#profile_picture')[0].files[0]);
+
+            // Send AJAX request to backend
+            $.ajax({
+                url: '/api/users/signup-with-image',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    alert('Signup successful!');
+                    window.location.href = '/login.html'; // Redirect to login page
+                },
+                error: function(xhr, status, error) {
+                    const errorMsg = xhr.responseText || 'Signup failed!';
+                    alert(errorMsg);
+                }
+            });
+        });
+    });
+
+    // Password show/hide toggle
+    $(document).ready(function () {
+        $('.js-password-show-toggle').on('click', function () {
+            $(this).toggleClass('active');
+            var input = $(this).parent().find('input');
+            input.attr('type', input.attr('type') === 'password' ? 'text' : 'password');
+        });
+    });
+
+    //function for signUp user
+
+
+
+
+
+
+</script>
+
+</html>

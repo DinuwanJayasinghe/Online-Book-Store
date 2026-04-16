@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>BOOK STORE | Contact Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/Contact Us.js"></script> <!-- Include your JavaScript code in this file-->
+
+    <style>
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .navbar-toggler {
+            border-color: white; /* Change the color of the button */
+        }
+
+        .navbar-toggler-icon {
+            background-color: white; /* Change the color of the icon */
+        }
+
+        .navbar-nav {
+            justify-content: space-around; /* Center the links horizontally */
+        }
+
+        .navbar {
+            background-color: #5831e1 !important;
+            color: white !important;
+            position: sticky !important;
+            top: 0 !important;
+            width: 100%;
+            z-index: 1000; /* Ensure it's above other content */
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar link hover effect */
+        .navbar-nav .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #f1f1f1; /* Slightly lighter color on hover */
+        }
+        /*Navbar button */
+        .btn{
+            background-color: #5831e1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #5831e1;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 80px;
+            width: 100%;
+            height: 180px;
+        }
+        .footer a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+            max-width: 100px;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .footer a:hover {
+            color: #ddd;
+        }
+        /* Customize the Bootstrap form elements */
+       .form-control {
+           /*Create a responsive design for the form elements*/
+            border-radius: 5px;
+            border: none;
+            background-color: #f1f1f1;
+            color: #5831e1;
+            transition: background-color 0.3s ease-in-out;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+       }
+
+       .form-control:focus {
+            background-color: #ddd; /* Add a grey background color when the input is focused */
+            outline: none; /* Remove the default outline */
+            box-shadow: none; /* Remove the default box shadow */
+       }
+
+       .btn-primary {
+           background-color: #5831e1;
+           color: white;
+           border: none;
+           padding: 10px 20px;
+           border-radius: 5px;
+           font-size: 18px;
+           font-weight: bold;
+           transition: background-color 0.3s ease-in-out;
+       }
+       .btn-primary:hover {
+            background-color: #44298e; /* Change the background color on hover */
+        }
+       .btn-primary:focus {
+            background-color: #44298e; /* Change the background color on focus */
+            outline: none; /* Remove the default outline */
+            box-shadow: none; /* Remove the default box shadow */
+        }
+
+        /* Customize the Bootstrap card elements */
+       .card {
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+       .card-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #5831e1;
+        }
+
+       .card-text {
+            font-size: 18px;
+            color: #5831e1;
+        }
+       .card-footer a:hover {
+            color: #44298e;
+        }
+               /* Customize the Bootstrap table elements */
+    </style> <!-- Add your custom CSS here -->
+
+</head>
+<body>
+<!-- Sticky Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color: #5831e1; color: white;">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="#">Book Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="icon">
+                    <ion-icon name="logo-apple"></ion-icon>
+                </span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="Library">Library</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="contactUs">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="About">About Us</a>
+                </li>
+            </ul>
+            <div class="d-flex ms-auto">
+                <a class="btn btn-outline-light me-3" href="adminPage">Admin</a>
+                <a class="btn btn-outline-light" href="Login">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--Slider Section-->
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="/img/12.jpeg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Online Book Store</h5>
+                <p>Some representative placeholder content for the first slide.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/img/11.jpeg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Online Book Store</h5>
+                <p>Some representative placeholder content for the second slide.</p>
+                </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/img/13.jpeg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Online Book Store</h5>
+                <p>Some representative placeholder content for the third slide.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!--page content of the contact us page-->
+<div class="body-container mt-5">
+    <h2 class="text-center mb-5">Contact Us</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" aria-describedby="nameHelp" required>
+                    <div id="nameHelp" class="form-text">Please enter your name.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="email" aria-describedby="emailHelp" required>
+                    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control mb-3 height-auto" id="message" rows="3" required></textarea>
+                    </div>
+                <button type="submit" class="btn btn-primary mt-3 ml-3 mr-3 mb-3 float-right btn-lg btn-block text-white">Submit</button>
+            </form>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Contact Information</h5>
+                    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Address: 1234 Main St, Anytown USA</li>
+                        <li class="list-group-item">Phone: +94 76 123 4567</li>
+                        <li class="list-group-item">Email: info@bookstore.com</li>
+                    </ul>
+                    <div class="map-container" style="width: 100%; height: 300px;" id="map">
+                        <img src="/img/map.png" alt="Map" class="img-fluid w-100 h-100 square mb-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Book Store. All rights reserved.</p>
+            <div>
+                <a href="#">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+                <a href="#">
+                    <ion-icon name="logo-twitter"></ion-icon>
+                </a>
+                <a href="#">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                </a>
+            </div>
+            <p>Contact us: info@bookstore.com | +94 76 123 4567</p>
+        </div>
+    </footer>
+
+</body>
+</html>

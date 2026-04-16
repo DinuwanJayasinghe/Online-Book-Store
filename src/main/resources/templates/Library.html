@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>BOOK STORE | Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixyE5mHVo+5+76P2mbjO9/Fjk6" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha256-29tE3YkE3Y/G+t9rM4iW9jP+zJ/g/qK+m6+j+yJ6k8+5Y=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" integrity="sha384-Z+uTNhFsm7jM6v+yYfQ9J0Z8spxoL7iJ6cYMG2qvo/s4" crossorigin="anonymous"></script>
+    <script src="JS/Home.js"></script> <!-- Include your JavaScript code in this file-->
+    <link href="CSS/Home.css" rel="stylesheet" type="text/css"/> <!-- Include your CSS code in this file-->
+
+    <style>
+        /*Container*/
+        .home-content h1 {
+            font-size: 48px;
+            font-weight: bold;
+            color: #643cf5;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .home-content p {
+            font-size: 24px;
+            font-weight: 300;
+            color: #666;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .home-content a {
+            font-size: 24px;
+            font-weight: bold;
+            color: #643cf5;
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .home-content a:hover {
+            color: #f1f1f1;
+        }
+
+        .home-content button {
+            background-color: #643cf5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 24px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .home-content button:focus {
+            outline: none;
+        }
+
+        .home-content button:hover {
+            background-color: #f1f1f1;
+            color: #643cf5; /* Slightly lighter color on hover */
+        }
+
+        .btn{
+            background-color: #643cf5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .btn-search {
+            background-color: #643cf5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .btn-search:focus {
+            outline: none;
+        }
+
+        .btn-search:hover {
+            background-color: #f1f1f1;
+            color: #643cf5;
+        }/* Slightly lighter color on hover */
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .navbar-toggler {
+            border-color: white; /* Change the color of the button */
+        }
+
+        .navbar-toggler-icon {
+            background-color: white; /* Change the color of the icon */
+        }
+
+        .navbar-nav {
+            justify-content: space-around; /* Center the links horizontally */
+        }
+
+        .navbar {
+            background-color: #643cf5 !important;
+            color: white !important;
+            position: sticky !important;
+            top: 0 !important;
+            width: 100%;
+            z-index: 1000; /* Ensure it's above other content */
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar link hover effect */
+        .navbar-nav .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #f1f1f1; /* Slightly lighter color on hover */
+        }
+        /*Navbar button */
+        .btn{
+            background-color: #643cf5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .form-control {
+            animation: shake 0.5s;
+            animation-iteration-count: 3;
+            animation-timing-function: ease-in-out;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            margin-left: 240px;
+            width: 60%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-search:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+
+
+        }
+
+            /* Footer */
+        .footer {
+            background-color: #643cf5;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 80px;
+            width: 100%;
+            height: 180px;
+        }
+        .footer a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+            max-width: 100px;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .footer a:hover {
+            color: #ddd;
+        }
+
+
+    </style>
+
+
+</head>
+<body>
+<!-- Sticky Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm" style="background-color: #643cf5; color: white;">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="#">Book Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="icon">
+                    <ion-icon name="logo-apple"></ion-icon>
+                </span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="Library">Library</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="contactUs">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="About">About Us</a>
+                </li>
+            </ul>
+            <div class="d-flex ms-auto">
+                <a class="btn btn-outline-light me-3" href="adminPage">Admin</a>
+                <a class="btn btn-outline-light" href="Login">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- End Sticky Navbar -->
+
+<!--Slider Section-->
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="/img/14.jpeg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Online Book Store</h5>
+                <p>Some representative placeholder content for the first slide.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/img/15.jpeg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Online Book Store</h5>
+                <p>Some representative placeholder content for the second slide.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/img/16.jpeg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Online Book Store</h5>
+                <p>Some representative placeholder content for the third slide.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+    </div>
+
+<!--!&#45;&#45; Book Section&ndash;&gt;-->
+<br>
+
+<!--!&#45;&#45;Welcome message&ndash;&gt;-->
+<div class="home-content">
+    <h1>Welcome to our Library</h1>
+    <p>We offer a wide range of books for all ages and interests. Whether you are a student, a parent, or an adult, we have the books for you.</p>
+</div>
+
+<hr class="my-4 bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg shadow-sm shadow-lg" style="border-top: 1px solid #643cf5;">
+
+
+<!-- Search Form -->
+<div class="col-md-12">
+    <form class="d-flex">
+        <input class="form-control  me-2 border-0 border-0 bg-transparent border-0 rounded-pill shadow-sm shadow-lg" type="search" placeholder="Search Book" aria-label="Search">
+        <button class="btn-search btn-outline-whitesmoke border-0 rounded-pill shadow-sm shadow-lg" type="submit">Search</button>
+    </form>
+</div>
+
+<hr class="my-4 bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg shadow-sm shadow-lg" style="border-top: 1px solid #643cf5;">
+
+
+<!-- Page Content of Library page -->
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="text-center">Library</h1>
+            <p class="text-center">Browse our library of books and find the perfect book for you.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book 01.jpeg" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book 02.jpeg" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow-shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book%2003.png" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!--    Row 2   -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book 01.jpeg" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book 02.jpeg" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow-shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book%2003.png" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!--    Row 3   -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book 01.jpeg" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book 02.jpeg" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm bg-transparent border-0 square-pill shadow-shadow-sm shadow-lg">
+                <img class="bd-placeholder-img card-img-top" width="100%" height="225" src="/img/Book%2003.png" alt="Card image cap">
+                <div class="card-body">
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">Add to Cart</button>
+                        </div>
+                        <small class="text-muted">9 mins</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4 bg-transparent border-0 square-pill shadow- shadow-sm shadow-lg shadow-sm shadow-lg" style="border-top: 1px solid #643cf5;">
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+            </li>
+            <li class="page-item active" ><a class="page-link" href="#">1</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#">2</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="#">3</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+            </li>
+        </ul>
+    </nav>
+    <!-- End Pagination -->
+</div>
+
+
+<!--    Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Book Store. All rights reserved.</p>
+        <div>
+            <a href="#">
+                <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+            <a href="#">
+                <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+            <a href="#">
+                <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+        </div>
+        <p>Contact us: info@bookstore.com | +94 76 123 4567</p>
+    </div>
+</footer>
+<!-- End Footer -->
+</body>
+</html>

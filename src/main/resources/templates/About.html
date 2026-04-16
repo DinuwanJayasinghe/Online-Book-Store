@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BOOK STORE | About Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+            color: #818181;
+            font-size: 15px;
+        }
+
+        .navbar {
+            background-color: #643cf5 !important;
+            color: white !important;
+            position: fixed !important;
+            top: 0 !important;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .content {
+            margin-top: 80px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .content h1 {
+            font-size: 50px;
+            color: #000;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #643cf5;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+        }
+
+        .footer a:hover {
+            color: #ddd;
+        }
+
+        /* Customize the Bootstrap navbar */
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .navbar-toggler {
+            border-color: white; /* Change the color of the button */
+        }
+
+        .navbar-nav {
+            justify-content: space-around; /* Center the links horizontally */
+        }
+
+        .navbar {
+            background-color: #643cf5 !important;
+            color: white !important; /* Change the text color */
+            position: fixed !important; /* Make the navbar fixed */
+            top: 0 !important;
+            width: 100%;
+            z-index: 1000; /* Ensure it's above other content */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar link hover effect */
+        .navbar-nav .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #f1f1f1; /* Slightly lighter color on hover */
+        }
+        @media (min-width: 768px) {
+            .bg-img {
+                position: fixed;
+                width: 50%;
+                height: 100vh;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .bg-img {
+                position: fixed;
+                width: 60%;
+                height: 100vh;
+            }
+        }
+
+        /*Navbar button */
+        .btn{
+            background-color: #643cf5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="Home">Book Store</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="icon">
+                    <ion-icon name="logo-apple"></ion-icon>
+                </span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="Library">Library</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="contactUs">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-white" href="About">About Us</a>
+                </li>
+            </ul>
+            <div class="d-flex ms-auto">
+                <a class="btn btn-outline-light me-3" href="adminPage">Admin</a>
+                <a class="btn btn-outline-light me-3" href="Login">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="content">
+    <h1>About Our Bookstore</h1>
+    <p>Welcome to our online bookstore, where stories come to life, and knowledge is at your fingertips.
+        Founded with a passion for books, we offer a carefully curated selection of literature across all genres,
+        from thrilling mysteries and inspiring biographies to captivating fiction and essential academic texts.</p>
+
+    <p>Our mission is to create a haven for book lovers, making it easier than ever to discover, explore, and purchase
+        books
+        from the comfort of your home. We pride ourselves on providing a seamless shopping experience, quick delivery,
+        and
+        personalized recommendations to help you find your next great read.</p>
+
+    <p>Beyond selling books, we aim to foster a community of readers and writers. Join us for virtual book clubs, author
+        discussions,
+        and literary events as we celebrate the joy of reading together. Whether you’re a lifelong reader or just
+        beginning your literary journey,
+        our bookstore is here to inspire and support your love for books.</p>
+
+    <p>Stay tuned for more updates about our upcoming events, special offers, and new books!
+        Don't miss out on the opportunity to discover new literature and connect with fellow book lovers.</p>
+
+    <p>Thank you for choosing our bookstore as your destination for all things book-related.</p>
+    <p>Sincerely,</p>
+    <p>The Book Store Team</p>
+
+    <div class="d-flex justify-content-center">
+        <img src="/img/08.png" alt="Bookstore Logo" width="400">
+    </div>
+
+
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Book Store. All rights reserved.</p>
+        <div>
+            <a href="#">
+                <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+            <a href="#">
+                <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+            <a href="#">
+                <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+        </div>
+        <p>Contact us: info@bookstore.com | +94 76 123 4567</p>
+    </div>
+</footer>
+</body>
+</html>
